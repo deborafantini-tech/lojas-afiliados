@@ -7,16 +7,32 @@
 <meta name="description" content="Vitrine de lojas parceiras e afiliadas no Brasil, Espanha e Itália. Compre com segurança diretamente nos sites oficiais das marcas parceiras.">
 <meta name="theme-color" content="#F4F7F8">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- Favicon (aba do navegador): logo circular -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://loja.deborafantini.com/icons/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://loja.deborafantini.com/icons/favicon-512.png">
+<!-- Ícone do app instalado / atalho na tela inicial: bonequinha com fundo laranja -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://loja.deborafantini.com/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Compras Online">
+<meta name="apple-mobile-web-app-title" content="Compras Online Debora">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <meta property="og:title" content="Compras Online — Lojas Afiliadas com Débora Fantini">
 <meta property="og:description" content="Lojas parceiras e afiliadas com Débora Fantini. Brasil, España e Italia.">
 <meta property="og:type" content="website">
+<!-- Imagem de compartilhamento: logo circular, não a arte com fundo laranja -->
+<meta property="og:image" content="https://loja.deborafantini.com/images/logo-compras-online.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Logotipo circular Compras Online — Lojas Afiliadas com Débora Fantini">
+
+<!-- Prévia de compartilhamento (Twitter/X): mesma logo circular -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compras Online — Lojas Afiliadas com Débora Fantini">
+<meta name="twitter:description" content="Lojas parceiras e afiliadas com Débora Fantini. Brasil, España e Italia.">
+<meta name="twitter:image" content="https://loja.deborafantini.com/images/logo-compras-online.png">
+<meta name="twitter:image:alt" content="Logotipo circular Compras Online — Lojas Afiliadas com Débora Fantini">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -353,15 +369,17 @@ a{color:inherit;}
 /* ---------- 5c. Aviso "Instalar app" + instruções ---------- */
 .install-banner{padding:12px 0 0;}
 .install-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 16px;background:var(--card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:420px;margin:0 auto;text-align:center;
+  padding:14px 18px;background:var(--card);
   border:1px solid var(--line-strong);border-radius:14px;
   box-shadow:var(--shadow);
 }
-.install-text{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:var(--ink);}
+.install-text{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:var(--ink);text-align:center;}
 .install-btn{
-  flex:0 0 auto;border:0;border-radius:999px;padding:9px 16px;
+  flex:0 0 auto;border:0;border-radius:999px;padding:10px 20px;
   background:var(--btn);color:#fff;font-size:13px;font-weight:700;
+  width:100%;max-width:300px;white-space:normal;line-height:1.3;text-align:center;
 }
 .install-btn:hover{background:var(--btn-hover);}
 .inst-modal{
@@ -711,11 +729,14 @@ a{color:inherit;}
 .wa-float svg{width:28px;height:28px;}
 @media (max-width:420px){.wa-float{right:14px;bottom:72px;width:50px;height:50px;}}
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none;}.wa-float:hover{transform:none;}}
+/* Com z-index:9999 o botão ficaria por cima do menu lateral aberto (z-index:100).
+   Enquanto o drawer está aberto, o botão esconde-se para não tapar a navegação. */
+body:has(.drawer.is-open) .wa-float{opacity:0;visibility:hidden;pointer-events:none;}
 /* ---------- 9. Rodapé ---------- */
-/* O padding-bottom maior deixa espaço para o botão flutuante do WhatsApp
-   não tapar os créditos. */
+/* O padding-bottom deixa espaço para o botão flutuante do WhatsApp
+   (bottom:72px + 54px de altura) não tapar os créditos nem o selo do Netlify. */
 .footer{
-  padding:34px 0 96px;
+  padding:34px 0 152px;
   text-align:center;
 }
 
@@ -1893,19 +1914,19 @@ function renderTudo() {
    INSTALAR APP — aviso + instruções (br / es / it)
    ============================================================ */
 const INSTALL = {
-  br: { texto: 'Instale o app na tela inicial do seu celular.', botao: 'Instalar app', titulo: 'Instalar app', fechar: 'Fechar',
+  br: { texto: 'Instale o app na tela inicial do seu celular.', botao: 'Instalar app Compras Online Debora', titulo: 'Instalar app', fechar: 'Fechar',
     blocos: [
       ['android', 'Android (Chrome)', ['Abra este site no Chrome.', 'Toque nos três pontinhos (⋮).', 'Escolha “Instalar app” ou “Adicionar à tela inicial”.']],
       ['ios', 'iPhone (Safari)', ['Abra este site no Safari.', 'Toque em Compartilhar (quadrado com seta).', 'Escolha “Adicionar à Tela de Início”.']],
       ['desktop', 'Computador', ['No Chrome ou Edge, clique no ícone de instalar no fim da barra de endereço.']]
     ] },
-  es: { texto: 'Instala la app en la pantalla de inicio de tu móvil.', botao: 'Instalar app', titulo: 'Instalar app', fechar: 'Cerrar',
+  es: { texto: 'Instala la app en la pantalla de inicio de tu móvil.', botao: 'Instalar app Compras Online Debora', titulo: 'Instalar app', fechar: 'Cerrar',
     blocos: [
       ['android', 'Android (Chrome)', ['Abre este sitio en Chrome.', 'Toca los tres puntos (⋮).', 'Elige “Instalar app” o “Añadir a pantalla de inicio”.']],
       ['ios', 'iPhone (Safari)', ['Abre este sitio en Safari.', 'Toca Compartir (cuadrado con flecha).', 'Elige “Añadir a pantalla de inicio”.']],
       ['desktop', 'Ordenador', ['En Chrome o Edge, haz clic en el icono de instalar al final de la barra de direcciones.']]
     ] },
-  it: { texto: 'Installa l’app nella schermata iniziale del tuo telefono.', botao: 'Installa app', titulo: 'Installa app', fechar: 'Chiudi',
+  it: { texto: 'Installa l’app nella schermata iniziale del tuo telefono.', botao: 'Installa app Compras Online Debora', titulo: 'Installa app', fechar: 'Chiudi',
     blocos: [
       ['android', 'Android (Chrome)', ['Apri questo sito in Chrome.', 'Tocca i tre puntini (⋮).', 'Scegli “Installa app” o “Aggiungi a schermata Home”.']],
       ['ios', 'iPhone (Safari)', ['Apri questo sito in Safari.', 'Tocca Condividi (quadrato con freccia).', 'Scegli “Aggiungi a Home”.']],
