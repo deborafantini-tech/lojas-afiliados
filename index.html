@@ -725,6 +725,7 @@ a{color:inherit;}
   box-shadow:0 10px 24px -10px rgba(19,60,74,.55);
   transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
+.vip[hidden],.wa-float[hidden]{display:none;}
 .wa-float:hover{background:#1EBE5A;transform:translateY(-2px) scale(1.04);box-shadow:0 14px 28px -10px rgba(19,60,74,.6);}
 .wa-float svg{width:28px;height:28px;}
 @media (max-width:420px){.wa-float{right:14px;bottom:72px;width:50px;height:50px;}}
@@ -1206,7 +1207,7 @@ html, body {
   <!-- ============================================================
        WHATSAPP + GRUPO VIP
        ============================================================ -->
-  <section class="vip">
+  <section class="vip" id="vipSection">
     <div class="wrap">
       <div class="vip-card">
         <div class="vip-head">
@@ -1370,7 +1371,8 @@ const I18N = {
     vipTexto: 'Me envie o link do produto da Shopee no WhatsApp que eu gero seu acesso direto de afiliada — ou entre no nosso Grupo VIP de Achadinhos & Pedidos.',
     vipBtnWa: 'Enviar link da Shopee',
     vipBtnVip: 'Entrar no Grupo VIP',
-    waFloat: 'Falar no WhatsApp'
+    waFloat: 'Falar no WhatsApp',
+    waMsg: 'Oi Débora! Vim pelo seu site de lojas parceiras e quero te enviar o link de um produto para comprar por lá'
   },
   es: {
     lang: 'es-ES',
@@ -1400,7 +1402,8 @@ const I18N = {
     vipTexto: 'Envíame el enlace del producto de Shopee por WhatsApp y te genero tu acceso directo de afiliada — o entra en nuestro Grupo VIP de Chollos y Pedidos.',
     vipBtnWa: 'Enviar enlace de Shopee',
     vipBtnVip: 'Entrar al Grupo VIP',
-    waFloat: 'Hablar por WhatsApp'
+    waFloat: 'Hablar por WhatsApp',
+    waMsg: '¡Hola Débora! Vengo de tu sitio de tiendas asociadas y me gustaría hacerte una consulta.'
   },
   it: {
     lang: 'it-IT',
@@ -1430,7 +1433,8 @@ const I18N = {
     vipTexto: 'Mandami il link del prodotto di Shopee su WhatsApp e ti genero l\'accesso diretto di affiliata — oppure entra nel nostro Gruppo VIP di Occasioni e Ordini.',
     vipBtnWa: 'Invia link di Shopee',
     vipBtnVip: 'Entra nel Gruppo VIP',
-    waFloat: 'Parla su WhatsApp'
+    waFloat: 'Parla su WhatsApp',
+    waMsg: 'Ciao Débora! Arrivo dal tuo sito di negozi partner e vorrei farti una domanda.'
   }
 };
 
@@ -1599,6 +1603,7 @@ const el = {
   accCatLabel:   document.getElementById('accCatLabel'),
   accLojasLabel: document.getElementById('accLojasLabel'),
   marquee:    document.getElementById('marqueeTrack'),
+  vipSection: document.getElementById('vipSection'),
   vipTitle:   document.getElementById('vipTitle'),
   vipText:    document.getElementById('vipText'),
   vipBtnWaLabel:  document.getElementById('vipBtnWaLabel'),
@@ -1792,6 +1797,13 @@ function renderTextos() {
   el.vipBtnVipLabel.textContent = t.vipBtnVip;
   el.waFloat.setAttribute('aria-label', t.waFloat);
   el.waFloat.setAttribute('title', t.waFloat);
+  /* Mensagem pré-preenchida do botão flutuante, no idioma do país ativo */
+  el.waFloat.href = 'https://wa.me/351926582506?text=' + encodeURIComponent(t.waMsg);
+
+  /* Envio de link + Grupo VIP valem só para a Shopee Brasil:
+     a secção aparece apenas na página do Brasil.
+     O botão flutuante do WhatsApp fica visível nos 3 países. */
+  el.vipSection.hidden = state.pais !== 'br';
 
   el.menuLabel.textContent = t.menu;
   el.menuBtn.setAttribute('aria-label', t.menu);
