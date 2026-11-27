@@ -1,0 +1,79 @@
+LOGOS DAS LOJAS — Compras Online (v10)
+======================================
+
+LOJAS ATIVAS NO SITE (array LOJAS)
+
+  Brasil (br)
+    amazon-br.png        Amazon Brasil          [presente]
+    mercado-livre.png    Mercado Livre          [presente]
+    shopee.png           Shopee Brasil          [presente]
+    temu.png             Temu Brasil            [presente]
+    shein.png            Shein Brasil           [presente]
+    boticario.png        O Boticario            [presente]
+
+  Espanha (es)
+    amazon-es.png        Amazon Espana          [presente]
+    shein.png            Shein Espana           (reutiliza shein.png)
+    temu.png             Temu Europa            (reutiliza temu.png)
+
+  Italia (it)
+    amazon-it.png        Amazon Italia          [presente]
+    shein.png            Shein Italia           (reutiliza shein.png)
+    temu.png             Temu Europa            (reutiliza temu.png)
+
+
+COMO SUBSTITUIR OU ACRESCENTAR UM LOGOTIPO
+
+  1. Guarde o ficheiro nesta pasta com o nome exato indicado acima.
+  2. Formato ideal: PNG quadrado, >= 200x200 px.
+  3. O cartao, a lista do menu lateral e a faixa do rodape recortam a
+     imagem em circulo (object-fit: cover), por isso um logo quadrado
+     com o simbolo centrado aparece sempre bem.
+
+  NOTA SOBRE FUNDOS
+  Os logotipos atuais trazem o fundo proprio da marca (preto na Amazon
+  e na Shein, amarelo no Mercado Livre, laranja na Shopee e na Temu,
+  verde no Boticario). Como o recorte e circular, esse fundo aparece
+  como um disco colorido — e o aspeto normal de um icone de app.
+  Se preferir, use versoes com fundo transparente: o circulo de fundo
+  claro do site aparece entao por tras do simbolo.
+
+  Enquanto um ficheiro nao existir, o site mostra automaticamente o
+  monograma da marca (as iniciais) no cartao, no menu lateral e na
+  faixa continua do rodape. Nada aparece quebrado.
+
+  Para adicionar uma loja nova: copie um bloco no array LOJAS (no fim
+  do index.html), altere os campos e aponte "logo" para o novo ficheiro.
+  O link vai para o objeto LINKS, no inicio desse mesmo bloco.
+
+
+OUTRAS IMAGENS (pasta images/, um nivel acima)
+==============================================
+
+  logo-compras-online.png   Logo circular do topo (512x512).
+                            Fallback: monograma "DF".
+
+  bonequinha-compras.png    Ilustracao 3D da Debra (celular + sacolas),
+                            encaixada a direita da caixa de aviso no
+                            rodape. Altura no site: 110px (96px no
+                            celular).
+
+                            O fundo laranja original foi removido: o
+                            ficheiro nesta versao e um recorte com fundo
+                            transparente (303x287 px), para assentar no
+                            branco gelo do rodape sem um retangulo laranja
+                            a volta. Se a imagem nao atualizar, e cache:
+                            o "src" no index.html tem "?v=3" — mude para
+                            "?v=4" e recarregue.
+
+
+ICONES DO APP (pasta icons/, um nivel acima)
+============================================
+
+  icon-192.png          192x192   — usado no manifest e como favicon
+  icon-512.png          512x512   — ecra inicial / splash
+  maskable-512.png      512x512   — recorte seguro em Android
+  apple-touch-icon.png  180x180   — atalho no iPhone/iPad
+
+  Estes icones ja estao presentes. Para os trocar, mantenha os mesmos
+  nomes e dimensoes: o manifest.json e o index.html apontam para eles.

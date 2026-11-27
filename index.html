@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compras Online — Lojas Afiliadas com Débora Fantini</title>
+<meta name="description" content="Vitrine de lojas parceiras e afiliadas no Brasil, Espanha e Itália. Compre com segurança diretamente nos sites oficiais das marcas parceiras.">
+<meta name="theme-color" content="#F4F7F8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compras Online">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta property="og:title" content="Compras Online — Lojas Afiliadas com Débora Fantini">
+<meta property="og:description" content="Lojas parceiras e afiliadas com Débora Fantini. Brasil, España e Italia.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   COMPRAS ONLINE — LOJAS AFILIADAS COM DÉBORA FANTINI
+   Mini-site estático (HTML + CSS + JS puro).
+   Pronto para GitHub Pages / Netlify: basta subir esta pasta inteira.
+   ------------------------------------------------------------
+   COMO EDITAR:
+   1) Lojas  -> array LOJAS no bloco de script, no fim do ficheiro
+   2) Textos -> objeto I18N (traduções PT / ES / IT)
+   3) Logo   -> coloque images/logo-compras-online.png (fallback: monograma DF)
+   4) Cores  -> variáveis em :root
+   ============================================================ */
+
+/* ---------- 1. Tokens de design ---------- */
+/* Paleta: branco gelo (fundo), azul petróleo (texto/estrutura) e coral (ação). */
+:root{
+  --bg:#F4F7F8;          /* branco gelo — fundo principal */
+  --card:#FFFFFF;        /* branco — cartões e superfícies */
+  --tint:#E3EFF2;        /* azul suave — tags, círculos, caixas */
+  --accent:#1F5A6E;      /* azul petróleo — bordas, títulos, selos */
+  --accent-2:#2E7A90;    /* azul petróleo claro — realces e pulsos */
+  --accent-strong:#133C4A; /* azul petróleo profundo — destaque forte */
+  --ink:#133C4A;         /* azul petróleo profundo — texto principal */
+  --muted:#476069;       /* azul acinzentado — texto secundário (AA+) */
+  --btn:#E05A47;         /* coral vibrante — botões de ação */
+  --btn-hover:#C74735;   /* coral escuro — hover */
+  --line:#DCE6EA;        /* borda sutil */
+  --line-strong:rgba(31,90,110,.45);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans','Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --shadow:0 12px 28px -16px rgba(19,60,74,.18);
+}
+
+/* ---------- 2. Reset enxuto ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block;}
+button{font:inherit;color:inherit;cursor:pointer;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;}
+
+/* ---------- 3. Hero compacto ---------- */
+.hero{
+  padding:44px 20px 34px;
+  text-align:center;
+  background:
+    radial-gradient(120% 90% at 50% -20%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{max-width:760px;margin:0 auto;}
+
+/* Espaço circular para a logo oficial.
+   A imagem é carregada de images/logo-compras-online.png.
+   Se o ficheiro ainda não existir, o onerror esconde a <img> e mostra
+   o monograma "DF" — nada quebra e o layout mantém-se. */
+.logo-slot{
+  position:relative;
+  width:176px;height:176px;margin:0 auto 22px;
+  border-radius:50%;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  box-shadow:0 0 0 7px rgba(31,90,110,.12), 0 10px 22px -14px rgba(19,60,74,.38);
+  display:grid;place-items:center;
+  overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1),
+             box-shadow .5s ease,
+             border-color .5s ease;
+}
+/* Anel interior que "respira" devagar — dá vida ao círculo sem distrair.
+   Fica por dentro do recorte circular, por isso não estoura o layout. */
+.logo-slot::before{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px rgba(31,90,110,.30);
+  pointer-events:none;
+  animation:logoBreath 5.2s ease-in-out infinite;
+}
+@keyframes logoBreath{
+  0%,100%{opacity:.30;transform:scale(.965);}
+  50%    {opacity:.85;transform:scale(1);}
+}
+.logo-slot:hover{
+  transform:scale(1.05) rotate(-1.5deg);
+  border-color:var(--accent);
+  box-shadow:0 0 0 9px rgba(31,90,110,.20), 0 16px 30px -14px rgba(19,60,74,.50);
+}
+.logo-slot img{width:100%;height:100%;object-fit:cover;}
+@media (min-width:700px){.logo-slot{width:220px;height:220px;}}
+.logo-mono{
+  font-family:var(--serif);
+  font-size:31px;
+  font-weight:500;
+  letter-spacing:.06em;
+  color:#133C4A;
+  line-height:1;
+  padding-top:2px;
+}
+
+.eyebrow{
+  margin:0 0 10px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.hero h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(2.7rem,10vw,4.5rem);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--accent);
+}
+
+.hero-sub{
+  margin:14px auto 0;
+  max-width:34ch;
+  font-size:14.5px;
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--muted);
+}
+
+.hero-trust{
+  margin:18px auto 0;
+  max-width:46ch;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--muted);
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+
+/* ---------- 4. Barra de país / idioma (sticky) ---------- */
+.country-bar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(244,247,248,.96);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.country-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  gap:6px;
+  justify-content:center;
+}
+.country-tab{
+  flex:1 1 0;
+  max-width:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.01em;
+  transition:background .18s ease, border-color .18s ease, color .18s ease;
+  white-space:nowrap;
+}
+/* Bandeiras em SVG vetorial: renderizam igual em qualquer sistema */
+.flag{
+  width:21px;height:15px;
+  flex:0 0 auto;
+  border-radius:2px;
+  box-shadow:0 0 0 1px rgba(19,60,74,.16);
+  display:block;
+}
+.country-tab .ct-lang{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.country-tab:hover{background:rgba(255,255,255,.9);color:var(--ink);border-color:var(--line);}
+.country-tab[aria-pressed="true"]{
+  background:var(--card);
+  border-color:var(--accent);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 0 0 1px var(--accent), 0 6px 16px -12px rgba(19,60,74,.45);
+}
+
+/* ---------- 5. Busca + botão Menu ---------- */
+.filters{padding:26px 0 6px;}
+.search-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:nowrap;
+}
+.search{
+  position:relative;
+  flex:1 1 auto;
+  min-width:0;
+  display:block;
+}
+.search svg{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  width:16px;height:16px;
+  color:var(--accent);
+  pointer-events:none;
+}
+.search input{
+  width:100%;
+  padding:12px 16px 12px 42px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-family:var(--sans);
+  font-size:14px;
+  color:var(--ink);
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+.search input::placeholder{color:#6B8189;}
+.search input:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(31,90,110,.18);
+}
+
+/* Botão que abre o menu lateral */
+.menu-btn{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 16px;
+  background:var(--ink);
+  border:1px solid var(--accent);
+  border-radius:999px;
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  transition:background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.menu-btn:hover{background:#1B4E5F;border-color:#2A6E85;color:#FFFFFF;box-shadow:0 8px 20px -14px rgba(19,60,74,.9);}
+.menu-btn svg{width:16px;height:16px;flex:0 0 auto;}
+
+.count{
+  margin:0;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.count-row{margin-top:12px;}
+
+/* ---------- 5b. Faixa de aviso: site em atualização ---------- */
+.update-banner{
+  padding:20px 0 4px;
+}
+.update-inner{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 20px;
+  background:var(--ink);
+  border:1px solid var(--accent);
+  border-radius:14px;
+  box-shadow:0 10px 26px -20px rgba(19,60,74,.85);
+}
+/* Ponto dourado pulsante — chama a atenção sem poluir */
+.update-dot{
+  flex:0 0 auto;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--btn);
+  box-shadow:0 0 0 0 rgba(224,90,71,.55);
+  animation:updatePulse 2.4s ease-out infinite;
+}
+@keyframes updatePulse{
+  0%{box-shadow:0 0 0 0 rgba(224,90,71,.5);}
+  70%{box-shadow:0 0 0 9px rgba(224,90,71,0);}
+  100%{box-shadow:0 0 0 0 rgba(224,90,71,0);}
+}
+.update-text{
+  margin:0;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.11em;
+  line-height:1.5;
+  text-transform:uppercase;
+  color:#FFFFFF;
+}
+@media (prefers-reduced-motion:reduce){
+  .update-dot{animation:none;}
+}
+
+/* ---------- 5c. Aviso "Instalar app" + instruções ---------- */
+.install-banner{padding:12px 0 0;}
+.install-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:var(--card);
+  border:1px solid var(--line-strong);border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.install-text{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:var(--ink);}
+.install-btn{
+  flex:0 0 auto;border:0;border-radius:999px;padding:9px 16px;
+  background:var(--btn);color:#fff;font-size:13px;font-weight:700;
+}
+.install-btn:hover{background:var(--btn-hover);}
+.inst-modal{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(19,60,74,.55);padding:16px;
+}
+.inst-modal[hidden]{display:none;}
+.inst-card{
+  width:100%;max-width:440px;max-height:88vh;overflow:auto;
+  background:var(--card);border-radius:18px;padding:20px 20px 18px;
+  box-shadow:0 24px 60px -20px rgba(19,60,74,.6);
+}
+.inst-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.inst-head h2{margin:0;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--ink);}
+.inst-close{border:0;background:var(--tint);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;}
+.inst-block{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);}
+.inst-block.is-me{border-color:var(--accent);background:var(--tint);}
+.inst-block h3{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+.inst-block ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink);}
+@media (min-width:600px){.inst-modal{align-items:center;}}
+
+/* ---------- 6. Grade de lojas ---------- */
+.grid-section{padding:18px 0 8px;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  scroll-margin-top:90px;
+}
+.card:hover{
+  border-color:var(--line-strong);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+/* Destaque temporário quando se chega a um cartão pelo menu lateral */
+.card.is-target{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(31,90,110,.28), var(--shadow);
+}
+
+.card-logo{
+  width:50px;height:50px;
+  border-radius:50%;
+  background:var(--tint);
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.card-logo img{width:100%;height:100%;object-fit:cover;}
+.card-logo span{
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:#133C4A;
+  line-height:1;
+}
+
+.card-name{
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.005em;
+  color:var(--ink);
+}
+
+.card-tag{
+  align-self:flex-start;
+  padding:3px 9px;
+  background:var(--tint);
+  border:1px solid rgba(31,90,110,.45);
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#133C4A;
+  line-height:1.5;
+}
+
+.card-desc{
+  margin:0;
+  flex:1 1 auto;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--muted);
+}
+
+.card-btn{
+  display:block;
+  margin-top:2px;
+  padding:11px 12px;
+  background:var(--btn);
+  border:1px solid #C74735;
+  border-radius:10px;
+  color:#FFFFFF;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-align:center;
+  text-decoration:none;
+  transition:background .18s ease;
+}
+.card-btn:hover{background:var(--btn-hover);}
+.card-btn .arrow{
+  display:inline-block;
+  margin-left:5px;
+  font-size:11px;
+  opacity:.85;
+}
+
+/* Estado vazio */
+.empty{
+  padding:56px 20px;
+  text-align:center;
+  border:1px dashed var(--line-strong);
+  border-radius:16px;
+  background:rgba(255,255,255,.6);
+}
+.empty h3{
+  margin:0 0 6px;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:500;
+  color:var(--ink);
+}
+.empty p{margin:0;font-size:13px;color:var(--muted);}
+
+/* ---------- 7. Selos de confiança ---------- */
+.trust{
+  margin-top:34px;
+  padding:26px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.55);
+}
+.trust-inner{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+.trust-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+.trust-item svg{
+  flex:0 0 auto;
+  width:20px;height:20px;
+  margin-top:2px;
+  color:var(--accent);
+}
+.trust-item h4{
+  margin:0 0 2px;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.trust-item p{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+/* ---------- 8. Marquee de logos (ponta a ponta) ---------- */
+.marquee{
+  position:relative;
+  overflow:hidden;
+  padding:22px 0;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee-scroll 22s linear infinite;
+  will-change:transform;
+}
+.marquee:focus-within .marquee-track{animation-play-state:paused;}
+.marquee-group{
+  display:flex;
+  align-items:center;
+  gap:44px;
+  padding-right:44px;
+}
+.mq-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:0 0 auto;
+  opacity:.72;
+  transition:opacity .2s ease;
+}
+.mq-item:hover{opacity:1;}
+.mq-logo{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:var(--tint);
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.mq-logo img{width:100%;height:100%;object-fit:cover;}
+.mq-logo span{
+  font-family:var(--serif);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#133C4A;
+  line-height:1;
+}
+.mq-name{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+@keyframes marquee-scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ---------- 8b. WhatsApp + Grupo VIP ---------- */
+.vip{padding:34px 0 4px;}
+.vip-card{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:26px 22px 26px 26px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+/* Fio de acento à esquerda, no azul petróleo da marca */
+.vip-card::before{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:0;
+  width:4px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+}
+.vip-head{display:flex;align-items:flex-start;gap:14px;}
+.vip-icon{
+  flex:0 0 auto;
+  width:44px;height:44px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#E7F6EC;
+  border:1px solid #C9E9D5;
+  color:#1E8E4E;
+}
+.vip-icon svg{width:22px;height:22px;}
+.vip-title{
+  margin:0 0 6px;
+  font-family:var(--serif);
+  font-size:clamp(1.35rem,4.6vw,1.8rem);
+  font-weight:500;
+  line-height:1.15;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+/* Destaque da marca citada no título do banner (laranja oficial da Shopee) */
+.vip-title .vip-brand{
+  font-weight:700;
+  color:#EE4D2D;
+}
+.vip-text{
+  margin:0;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.vip-actions{display:flex;flex-direction:column;gap:10px;}
+.vip-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 18px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  text-decoration:none;
+  text-align:center;
+  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.vip-btn svg{width:16px;height:16px;flex:0 0 auto;}
+.vip-btn--primary{
+  background:var(--btn);
+  border:1px solid #C74735;
+  color:#FFFFFF;
+}
+.vip-btn--primary:hover{background:var(--btn-hover);transform:translateY(-1px);}
+.vip-btn--ghost{
+  background:var(--tint);
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+}
+.vip-btn--ghost:hover{background:#D6E7EC;border-color:var(--accent);}
+@media (min-width:700px){
+  .vip-card{flex-direction:row;align-items:center;justify-content:space-between;padding:30px 34px 30px 38px;gap:28px;}
+  .vip-head{flex:1 1 auto;max-width:620px;}
+  .vip-actions{flex:0 0 auto;flex-direction:row;}
+  .vip-btn{white-space:nowrap;}
+}
+
+/* Botão flutuante do WhatsApp (canto inferior direito) */
+.wa-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:80;
+  width:54px;height:54px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:#25D366;
+  border:1px solid #1EBE5A;
+  color:#FFFFFF;
+  box-shadow:0 10px 24px -10px rgba(19,60,74,.55);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.wa-float:hover{background:#1EBE5A;transform:translateY(-2px) scale(1.04);box-shadow:0 14px 28px -10px rgba(19,60,74,.6);}
+.wa-float svg{width:28px;height:28px;}
+@media (max-width:420px){.wa-float{right:14px;bottom:14px;width:50px;height:50px;}}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none;}.wa-float:hover{transform:none;}}
+/* ---------- 9. Rodapé ---------- */
+/* O padding-bottom maior deixa espaço para o botão flutuante do WhatsApp
+   não tapar os créditos. */
+.footer{
+  padding:34px 0 96px;
+  text-align:center;
+}
+
+/* Caixa de divulgação + ilustração da personagem, alinhadas pela base.
+   A imagem tem onerror: se images/bonequinha-compras.png ainda não existir,
+   desaparece e a caixa de texto fica centrada e intacta. */
+.footer-box{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:16px;
+  max-width:780px;
+  margin:0 auto 22px;
+}
+.disclosure{
+  flex:1 1 auto;
+  max-width:640px;
+  margin:0;
+  padding:14px 18px;
+  background:var(--tint);
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:11.5px;
+  line-height:1.6;
+  color:var(--muted);
+  text-align:left;
+}
+.mascota{
+  flex:0 0 auto;
+  height:110px;
+  width:auto;
+  max-width:150px;
+  object-fit:contain;
+  align-self:flex-end;
+  margin-bottom:-4px;
+  pointer-events:none;
+  user-select:none;
+  transform-origin:50% 100%;
+  will-change:transform;
+  animation:mascotaFloat 3.5s ease-in-out infinite;
+}
+/* Flutuação suave: sobe uns pixels e balança de leve, como se respirasse.
+   O transform-origin na base faz o balanço parecer apoiado no chão. */
+@keyframes mascotaFloat{
+  0%,100%{transform:translateY(0) rotate(-1.4deg);}
+  50%{transform:translateY(-6px) rotate(1.4deg);}
+}
+/* Pausa ao passar o rato: a imagem é decorativa (pointer-events:none),
+   por isso a pausa é acionada pela caixa do rodapé que a contém. */
+.footer-box:hover .mascota,
+.mascota:hover{
+  animation-play-state:paused;
+}
+.credits{
+  margin:0;
+  font-size:11px;
+  letter-spacing:.06em;
+  color:#476069;
+}
+.credits strong{color:var(--muted);font-weight:600;}
+
+/* ---------- 10. Menu lateral retrátil (drawer) ---------- */
+.drawer-overlay{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:rgba(19,60,74,.5);
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  transition:opacity .26s ease;
+}
+.drawer-overlay.is-open{opacity:1;}
+
+.drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  z-index:100;
+  width:min(360px,88vw);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  border-left:1px solid var(--line-strong);
+  box-shadow:-24px 0 48px -28px rgba(19,60,74,.5);
+  transform:translateX(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  visibility:hidden;
+}
+.drawer.is-open{transform:translateX(0);visibility:visible;}
+
+.drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 20px;
+  border-bottom:1px solid var(--line);
+  flex:0 0 auto;
+}
+.drawer-title{
+  margin:0;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.drawer-close{
+  width:36px;height:36px;
+  display:grid;place-items:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--muted);
+  font-size:20px;
+  line-height:1;
+  transition:background .16s ease, color .16s ease, border-color .16s ease;
+}
+.drawer-close:hover{background:var(--tint);color:var(--btn);border-color:var(--accent);}
+
+.drawer-body{
+  flex:1 1 auto;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:6px 0 28px;
+}
+
+.drawer-sec{border-bottom:1px solid var(--line);}
+.drawer-sec:last-child{border-bottom:0;}
+
+.acc-head{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 20px;
+  background:transparent;
+  border:0;
+  text-align:left;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.acc-head .acc-icon{
+  font-size:15px;
+  line-height:1;
+  color:var(--muted);
+  transition:transform .22s ease;
+}
+.acc-head[aria-expanded="false"] .acc-icon{transform:rotate(-90deg);}
+
+.acc-body{
+  padding:0 20px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.acc-body[hidden]{display:none;}
+
+/* Botões de país dentro do menu */
+.drawer-country{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px 12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+  transition:background .16s ease, border-color .16s ease, color .16s ease;
+}
+.drawer-country:hover{border-color:var(--line-strong);color:var(--ink);}
+.drawer-country[aria-pressed="true"]{
+  background:var(--tint);
+  border-color:var(--accent);
+  color:var(--ink);
+}
+.drawer-country .dc-lang{
+  margin-left:auto;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* Categorias dentro do menu */
+.drawer-cat{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  padding:9px 12px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:9px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:500;
+  text-align:left;
+  transition:background .14s ease, color .14s ease, border-color .14s ease;
+}
+.drawer-cat:hover{background:var(--card);color:var(--ink);border-color:var(--line);}
+.drawer-cat[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#FFFFFF;
+  font-weight:600;
+}
+.drawer-cat .dc-n{
+  font-size:10.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  opacity:.6;
+}
+
+/* Lojas dentro do menu */
+.drawer-loja{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:8px 10px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:9px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:500;
+  text-align:left;
+  transition:background .14s ease, color .14s ease, border-color .14s ease;
+}
+.drawer-loja:hover{background:var(--card);color:var(--ink);border-color:var(--line);}
+.drawer-loja .dl-mono{
+  width:26px;height:26px;
+  flex:0 0 auto;
+  border-radius:50%;
+  background:var(--tint);
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+  font-family:var(--serif);
+  font-size:10px;
+  font-weight:700;
+  color:#133C4A;
+  overflow:hidden;
+}
+.drawer-loja .dl-mono img{width:100%;height:100%;object-fit:cover;}
+.drawer-loja .dl-name{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.drawer-loja .dl-arrow{font-size:11px;opacity:.45;flex:0 0 auto;}
+
+/* ---------- 11. Breakpoints ---------- */
+@media (min-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .card{padding:20px;}
+  .card-name{font-size:16px;}
+  .card-desc{font-size:13px;}
+  .card-btn{font-size:12.5px;}
+  .trust-inner{grid-template-columns:repeat(3,1fr);gap:22px;}
+}
+@media (min-width:820px){
+  .hero{padding:56px 20px 44px;}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+  .country-tab{flex:0 0 auto;padding:10px 20px;}
+  .country-inner{justify-content:center;}
+  .search-row{gap:14px;}
+  .menu-btn{padding:12px 20px;}
+}
+@media (min-width:1080px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (max-width:560px){
+  /* No celular a personagem empilha por baixo do aviso, sem quebrar o bloco */
+  .footer-box{flex-direction:column;align-items:center;gap:10px;}
+  .disclosure{max-width:100%;}
+  .mascota{height:96px;margin-bottom:0;}
+}
+@media (max-width:400px){
+  .country-tab .ct-lang{display:none;}
+  .country-tab{padding:10px 8px;font-size:12.5px;}
+  .menu-btn .mb-label{display:none;}
+  .menu-btn{padding:11px 13px;}
+}
+
+/* ---------- 12. Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition:none !important;animation:none !important;}
+  /* Sem animação, o marquee passa a uma faixa rolável estática */
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;}
+  .marquee-track{animation:none !important;}
+  .marquee-group[aria-hidden="true"]{display:none;}
+  /* O anel da logo fica estático e o hover não se move */
+  .logo-slot::before{animation:none !important;opacity:.55;transform:none;}
+  .logo-slot:hover{transform:none;}
+  /* A bonequinha fica parada, sem flutuação */
+  .mascota{animation:none !important;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO COMPACTO
+     ============================================================ -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <!-- Logo oficial. Se images/logo-compras-online.png não existir,
+         o onerror esconde a imagem e revela o monograma DF. -->
+    <div class="logo-slot">
+      <img id="logoOficial"
+           src="images/logo-compras-online.png"
+           alt="Compras Online — Débora Fantini"
+           onerror="this.hidden=true;var m=document.getElementById('logoMono');if(m){m.hidden=false;}">
+      <span class="logo-mono" id="logoMono" hidden aria-hidden="true">DF</span>
+    </div>
+
+    <p class="eyebrow" id="eyebrow">Lojas Parceiras &amp; Afiliadas</p>
+    <h1>Compras <em>Online</em></h1>
+    <p class="hero-sub" id="heroSub">Lojas Afiliadas com Débora Fantini</p>
+    <p class="hero-trust" id="heroTrust">Compre com segurança diretamente nos sites oficiais das marcas parceiras.</p>
+  </div>
+</header>
+
+<!-- ============================================================
+     SELETOR DE PAÍS / IDIOMA (sticky) — preenchido por JS
+     ============================================================ -->
+<nav class="country-bar" aria-label="País e idioma">
+  <div class="country-inner" id="countryInner" role="group"></div>
+</nav>
+
+<main>
+
+  <!-- ============================================================
+       BUSCA + BOTÃO MENU
+       ============================================================ -->
+  <section class="filters">
+    <div class="wrap">
+      <div class="search-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="busca" type="search" autocomplete="off" placeholder="Buscar loja..." aria-label="Buscar loja">
+        </label>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <span class="mb-label" id="menuLabel">Menu</span>
+        </button>
+      </div>
+
+      <div class="count-row">
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AVISO: SITE EM ATUALIZAÇÃO CONTÍNUA
+       Texto traduzido por JS (chave I18N.atualizacao)
+       ============================================================ -->
+  <section class="update-banner" aria-live="polite">
+    <div class="wrap">
+      <div class="update-inner">
+        <span class="update-dot" aria-hidden="true"></span>
+        <p class="update-text" id="updateText">SITE SEMPRE EM ATUALIZAÇÃO — NOVAS LOJAS E LINKS EM BREVE</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVISO: INSTALAR APP (oculto se o app já estiver instalado) -->
+  <section class="install-banner" id="installBanner" hidden>
+    <div class="wrap">
+      <div class="install-inner">
+        <p class="install-text" id="installText"></p>
+        <button class="install-btn" id="installBtn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="inst-modal" id="instModal" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
+    <div class="inst-card">
+      <div class="inst-head">
+        <h2 id="instTitle"></h2>
+        <button class="inst-close" id="instClose" type="button">&times;</button>
+      </div>
+      <div id="instBody"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       GRADE DE LOJAS
+       ============================================================ -->
+  <section class="grid-section">
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty" hidden>
+        <h3 id="emptyTitle">Nenhuma loja encontrada</h3>
+        <p id="emptyText">Tente outra categoria ou limpe a busca.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SELOS DE CONFIANÇA
+       ============================================================ -->
+  <section class="trust">
+    <div class="wrap trust-inner">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path>
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path>
+        </svg>
+        <div>
+          <h4 id="selo1t">Links Oficiais</h4>
+          <p id="selo1d">Apenas sites oficiais das marcas</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <div>
+          <h4 id="selo2t">Compra 100% Segura</h4>
+          <p id="selo2d">No site da marca, com o checkout dela</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4h8a2 2 0 0 1 1.4.6l8.2 8.2a2 2 0 0 1 0 2.6z"></path>
+          <circle cx="7.5" cy="7.5" r="1.2"></circle>
+        </svg>
+        <div>
+          <h4 id="selo3t">Sem Custo Extra</h4>
+          <p id="selo3d">Sem taxa extra para você</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHATSAPP + GRUPO VIP
+       ============================================================ -->
+  <section class="vip">
+    <div class="wrap">
+      <div class="vip-card">
+        <div class="vip-head">
+          <span class="vip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"></path>
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8S20.2 7.5 20.2 12 16.5 20.2 12 20.2z"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 class="vip-title" id="vipTitle">Vai comprar na <span class="vip-brand">Shopee</span>?</h2>
+            <p class="vip-text" id="vipText">Me envie o link do produto da Shopee no WhatsApp que eu gero seu acesso direto de afiliada — ou entre no nosso Grupo VIP de Achadinhos &amp; Pedidos.</p>
+          </div>
+        </div>
+        <div class="vip-actions">
+          <a class="vip-btn vip-btn--primary" id="vipBtnWa"
+             href="https://wa.me/351926582506?text=Oi%20D%C3%A9bora!%20Vim%20pelo%20seu%20site%20de%20lojas%20parceiras%20e%20quero%20te%20enviar%20o%20link%20de%20um%20produto%20da%20Shopee%20para%20comprar%20por%20l%C3%A1"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"></path>
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8S20.2 7.5 20.2 12 16.5 20.2 12 20.2z"></path>
+            </svg>
+            <span id="vipBtnWaLabel">Enviar link da Shopee</span>
+          </a>
+          <a class="vip-btn vip-btn--ghost" id="vipBtnVip"
+             href="https://chat.whatsapp.com/FtB4bSCfdPgDpFDQ3cHYB9"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"></path>
+              <circle cx="10" cy="7.5" r="3.2"></circle>
+              <path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4"></path>
+              <path d="M15.4 4.6a3.2 3.2 0 0 1 0 6"></path>
+            </svg>
+            <span id="vipBtnVipLabel">Entrar no Grupo VIP</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     MARQUEE DE LOGOS — lojas do país ativo, em loop contínuo
+     ============================================================ -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</section>
+
+<!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-box">
+      <p class="disclosure" id="disclosure">Como afiliada, posso receber uma pequena comissão pelas compras realizadas através dos links, sem nenhum custo adicional para você.</p>
+
+      <!-- Espaço reservado para a bonequinha 3D (celular + sacola).
+           Coloque o ficheiro em images/bonequinha-compras.png.
+           Enquanto não existir (ou enquanto for o placeholder transparente
+           de 1x1 px), a imagem esconde-se e o bloco de texto fica centrado. -->
+      <img id="mascotaFooter"
+           class="mascota"
+           src="images/bonequinha-compras.png?v=4"
+           alt="Débora Fantini — Compras Online"
+           onerror="this.style.display='none'"
+           onload="if(this.naturalWidth<=16){this.style.display='none'}">
+    </div>
+
+    <p class="credits">© <span id="ano">2026</span> <strong>Débora Fantini</strong> — <span id="direitos">Todos os direitos reservados.</span></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     BOTÃO FLUTUANTE DO WHATSAPP
+     ============================================================ -->
+<a class="wa-float" id="waFloat"
+   href="https://wa.me/351926582506?text=Oi%20D%C3%A9bora!%20Vim%20pelo%20seu%20site%20de%20lojas%20parceiras%20e%20quero%20te%20enviar%20o%20link%20de%20um%20produto%20para%20comprar%20por%20l%C3%A1"
+   target="_blank" rel="noopener"
+   aria-label="Falar no WhatsApp" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"></path>
+    <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8S20.2 7.5 20.2 12 16.5 20.2 12 20.2z"></path>
+  </svg>
+</a>
+
+<!-- ============================================================
+     MENU LATERAL RETRÁTIL (DRAWER)
+     ============================================================ -->
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <p class="drawer-title" id="drawerTitle">Menu</p>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Fechar">×</button>
+  </div>
+
+  <div class="drawer-body">
+
+    <!-- País / Idioma -->
+    <section class="drawer-sec">
+      <button class="acc-head" type="button" data-acc="pais" aria-expanded="true" aria-controls="accPais">
+        <span id="accPaisLabel">País / Idioma</span>
+        <span class="acc-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body" id="accPais"></div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="drawer-sec">
+      <button class="acc-head" type="button" data-acc="cat" aria-expanded="true" aria-controls="accCat">
+        <span id="accCatLabel">Categorias</span>
+        <span class="acc-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body" id="accCat"></div>
+    </section>
+
+    <!-- Lojas afiliadas -->
+    <section class="drawer-sec">
+      <button class="acc-head" type="button" data-acc="lojas" aria-expanded="true" aria-controls="accLojas">
+        <span id="accLojasLabel">Lojas Afiliadas</span>
+        <span class="acc-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body" id="accLojas"></div>
+    </section>
+
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   1. TEXTOS DA INTERFACE (i18n)
+   Traduz títulos, filtros, botões, selos, menu e rodapé ao trocar de aba.
+   ============================================================ */
+const I18N = {
+  br: {
+    lang: 'pt-BR',
+    eyebrow: 'Lojas Parceiras & Afiliadas',
+    subtitulo: 'Lojas Afiliadas com Débora Fantini',
+    confianca: 'Compre com segurança diretamente nos sites oficiais das marcas parceiras.',
+    busca: 'Buscar loja...',
+    botao: 'Acessar Loja',
+    menu: 'Menu',
+    menuPais: 'País / Idioma',
+    menuCat: 'Categorias',
+    menuLojas: 'Lojas Afiliadas',
+    fechar: 'Fechar',
+    contagem: function (n) { return n === 1 ? '1 loja' : n + ' lojas'; },
+    vazioTitulo: 'Nenhuma loja encontrada',
+    vazioTexto: 'Tente outra categoria ou limpe a busca.',
+    selos: [
+      ['Links Oficiais', 'Apenas sites oficiais das marcas'],
+      ['Compra 100% Segura', 'No site da marca, com o checkout dela'],
+      ['Sem Custo Extra', 'Sem taxa extra para você']
+    ],
+    atualizacao: 'SITE SEMPRE EM ATUALIZAÇÃO — NOVAS LOJAS E LINKS EM BREVE',
+    divulgar: 'Como afiliada, posso receber uma pequena comissão pelas compras realizadas através dos links, sem nenhum custo adicional para você.',
+    direitos: 'Todos os direitos reservados.',
+    vipTitulo: 'Vai comprar na {brand}?',
+    vipBrand: 'Shopee',
+    vipTexto: 'Me envie o link do produto da Shopee no WhatsApp que eu gero seu acesso direto de afiliada — ou entre no nosso Grupo VIP de Achadinhos & Pedidos.',
+    vipBtnWa: 'Enviar link da Shopee',
+    vipBtnVip: 'Entrar no Grupo VIP',
+    waFloat: 'Falar no WhatsApp'
+  },
+  es: {
+    lang: 'es-ES',
+    eyebrow: 'Tiendas Asociadas y Afiliadas',
+    subtitulo: 'Tiendas Afiliadas con Débora Fantini',
+    confianca: 'Compra con seguridad directamente en los sitios oficiales de las marcas asociadas.',
+    busca: 'Buscar tienda...',
+    botao: 'Ir a la Tienda',
+    menu: 'Menú',
+    menuPais: 'País / Idioma',
+    menuCat: 'Categorías',
+    menuLojas: 'Tiendas Afiliadas',
+    fechar: 'Cerrar',
+    contagem: function (n) { return n === 1 ? '1 tienda' : n + ' tiendas'; },
+    vazioTitulo: 'No se encontraron tiendas',
+    vazioTexto: 'Prueba otra categoría o borra la búsqueda.',
+    selos: [
+      ['Enlaces Oficiales', 'Solo sitios oficiales de las marcas'],
+      ['Compra 100% Segura', 'En el sitio de la marca, con su propio pago'],
+      ['Sin Coste Extra', 'Para ti, en ninguna compra']
+    ],
+    atualizacao: 'SITIO EN ACTUALIZACIÓN CONSTANTE — PRÓXIMAMENTE NUEVAS TIENDAS Y ENLACES',
+    divulgar: 'Como afiliada, puedo recibir una pequeña comisión por las compras realizadas a través de los enlaces, sin ningún coste adicional para ti.',
+    direitos: 'Todos los derechos reservados.',
+    vipTitulo: '¿Vas a comprar en {brand}?',
+    vipBrand: 'Shopee',
+    vipTexto: 'Envíame el enlace del producto de Shopee por WhatsApp y te genero tu acceso directo de afiliada — o entra en nuestro Grupo VIP de Chollos y Pedidos.',
+    vipBtnWa: 'Enviar enlace de Shopee',
+    vipBtnVip: 'Entrar al Grupo VIP',
+    waFloat: 'Hablar por WhatsApp'
+  },
+  it: {
+    lang: 'it-IT',
+    eyebrow: 'Negozi Partner e Affiliati',
+    subtitulo: 'Negozi Affiliati con Débora Fantini',
+    confianca: 'Acquista in sicurezza direttamente sui siti ufficiali dei marchi partner.',
+    busca: 'Cerca negozio...',
+    botao: 'Vai al Negozio',
+    menu: 'Menu',
+    menuPais: 'Paese / Lingua',
+    menuCat: 'Categorie',
+    menuLojas: 'Negozi Affiliati',
+    fechar: 'Chiudi',
+    contagem: function (n) { return n === 1 ? '1 negozio' : n + ' negozi'; },
+    vazioTitulo: 'Nessun negozio trovato',
+    vazioTexto: 'Prova un\'altra categoria o cancella la ricerca.',
+    selos: [
+      ['Link Ufficiali', 'Solo siti ufficiali dei marchi'],
+      ['Acquisto 100% Sicuro', 'Sul sito del marchio, con il suo checkout'],
+      ['Nessun Costo Aggiuntivo', 'Per te, su nessun acquisto']
+    ],
+    atualizacao: 'SITO IN COSTANTE AGGIORNAMENTO — PRESTO NUOVI NEGOZI E LINK',
+    divulgar: 'Come affiliata, posso ricevere una piccola commissione per gli acquisti effettuati tramite i link, senza alcun costo aggiuntivo per te.',
+    direitos: 'Tutti i diritti riservati.',
+    vipTitulo: 'Devi comprare su {brand}?',
+    vipBrand: 'Shopee',
+    vipTexto: 'Mandami il link del prodotto di Shopee su WhatsApp e ti genero l\'accesso diretto di affiliata — oppure entra nel nostro Gruppo VIP di Occasioni e Ordini.',
+    vipBtnWa: 'Invia link di Shopee',
+    vipBtnVip: 'Entra nel Gruppo VIP',
+    waFloat: 'Parla su WhatsApp'
+  }
+};
+
+/* ============================================================
+   2. BANDEIRAS EM SVG VETORIAL
+   Emojis de bandeira não renderizam no Windows/Chrome; SVG sim.
+   ============================================================ */
+const BANDEIRAS = {
+  br: '<svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">' +
+      '<rect width="28" height="20" fill="#009B3A"/>' +
+      '<path d="M14 2.6 25.4 10 14 17.4 2.6 10Z" fill="#FEDF00"/>' +
+      '<circle cx="14" cy="10" r="4.1" fill="#002776"/>' +
+      '<path d="M10.1 8.5c2.5-1 5.4-.7 7.7.7" stroke="#FFFFFF" stroke-width="1.1" fill="none"/>' +
+      '</svg>',
+  es: '<svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">' +
+      '<rect width="28" height="20" fill="#AA151B"/>' +
+      '<rect y="5" width="28" height="10" fill="#F1BF00"/>' +
+      '</svg>',
+  it: '<svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">' +
+      '<rect width="9.34" height="20" fill="#009246"/>' +
+      '<rect x="9.33" width="9.34" height="20" fill="#FFFFFF"/>' +
+      '<rect x="18.66" width="9.34" height="20" fill="#CE2B37"/>' +
+      '</svg>'
+};
+
+/* Nomes dos países (não traduzem: são nomes próprios) */
+const PAISES = [
+  { key: 'br', nome: 'Brasil',  idioma: 'Português' },
+  { key: 'es', nome: 'España',  idioma: 'Español' },
+  { key: 'it', nome: 'Italia',  idioma: 'Italiano' }
+];
+
+/* ============================================================
+   3. CATEGORIAS (chave interna + rótulo por idioma)
+   ============================================================ */
+const CATEGORIAS = [
+  { key: 'todas',      br: 'Todas',                  es: 'Todas',                    it: 'Tutte' },
+  { key: 'marketplaces', br: 'Marketplaces',         es: 'Marketplaces',             it: 'Marketplace' },
+  { key: 'moda',       br: 'Moda & Acessórios',      es: 'Moda y Accesorios',        it: 'Moda e Accessori' },
+  { key: 'beleza',     br: 'Beleza & Perfumaria',    es: 'Belleza y Perfumería',     it: 'Bellezza e Profumeria' },
+  { key: 'casa',       br: 'Casa & Decoração',       es: 'Hogar y Decoración',       it: 'Casa e Arredamento' },
+  { key: 'eletro',     br: 'Eletrodomésticos',       es: 'Electrodomésticos',        it: 'Elettrodomestici' },
+  { key: 'tech',       br: 'Tecnologia & Eletrônicos', es: 'Tecnología y Electrónica', it: 'Tecnologia ed Elettronica' },
+  { key: 'mercado',    br: 'Mercado & Alimentos',    es: 'Supermercado y Alimentos', it: 'Supermercato e Alimentari' },
+  { key: 'saude',      br: 'Saúde & Farmácia',       es: 'Salud y Farmacia',         it: 'Salute e Farmacia' },
+  { key: 'esporte',    br: 'Esporte & Lazer',        es: 'Deporte y Ocio',           it: 'Sport e Tempo Libero' },
+  { key: 'viagem',     br: 'Viagem & Camping',       es: 'Viajes y Camping',         it: 'Viaggi e Camping' }
+];
+
+/* ============================================================
+   4. LOJAS AFILIADAS
+   ------------------------------------------------------------
+   Campos:
+     pais      -> 'br' | 'es' | 'it'
+     categoria -> chave de CATEGORIAS (marketplaces, moda, ...)
+     nome      -> nome exibido no cartão
+     descricao -> 1 a 2 linhas
+     logo      -> caminho da imagem em images/lojas/ (ex.: images/lojas/amazon-br.png).
+                  Se o ficheiro ainda não existir, o monograma da marca aparece no lugar.
+     link      -> SEU LINK DE AFILIADO (target="_blank")
+   Para adicionar uma loja: copie um bloco e altere os campos.
+   ============================================================ */
+/* ------------------------------------------------------------
+   LINKS DE AFILIADO — EDITE AQUI
+   Troque cada endereço abaixo pelo seu link de afiliado.
+   (Os endereços atuais são os links das lojas que já estavam configurados.)
+   ------------------------------------------------------------ */
+const LINKS = {
+  /* Brasil */
+  'amazon-br': 'https://link.amazon/A0fVwDHpt',   // Amazon Brasil
+  'mercado-livre': 'https://meli.la/2iknh4y',   // Mercado Livre
+  'shopee-br': 'https://collshp.com/deborafantini',   // Shopee Brasil
+  'temu-br': 'https://temu.to/k/q6c5l4ylxuj',   // Temu Brasil
+  'shein-br': 'https://br.shein.com',   // Shein Brasil
+  /* España */
+  'amazon-es': 'https://link.amazon/B01QnorzR',   // Amazon España
+  'shein-es': 'https://es.shein.com',   // Shein España
+  'temu-es': 'https://temu.to/k/e61bit7a3xj',   // Temu Europa
+  /* Italia */
+  'amazon-it': 'https://amzn.to/4zVA3q5',   // Amazon Italia
+  'shein-it': 'https://it.shein.com',   // Shein Italia
+  'temu-it': 'https://temu.to/k/e61bit7a3xj',   // Temu Europa
+};
+
+const LOJAS = [
+
+  /* ---------------- BRASIL ---------------- */
+  { id: 'amazon-br', pais: 'br', categoria: 'marketplaces', nome: 'Amazon Brasil',
+    descricao: 'Entrega rápida e ofertas diárias em livros, casa, eletrônicos e itens essenciais.',
+    logo: 'images/lojas/amazon-br.png', link: LINKS['amazon-br'] },
+
+  { id: 'mercado-livre', pais: 'br', categoria: 'marketplaces', nome: 'Mercado Livre',
+    descricao: 'Milhões de produtos com envio rápido e compra garantida.',
+    logo: 'images/lojas/mercado-livre.png', link: LINKS['mercado-livre'] },
+
+  { id: 'shopee-br', pais: 'br', categoria: 'marketplaces', nome: 'Shopee Brasil',
+    descricao: 'Achadinhos, utilidades domésticas, acessórios e cupons diários.',
+    logo: 'images/lojas/shopee.png', link: LINKS['shopee-br'] },
+
+  { id: 'temu-br', pais: 'br', categoria: 'marketplaces', nome: 'Temu Brasil',
+    descricao: 'Ofertas em organização, gadgets, casa e acessórios.',
+    logo: 'images/lojas/temu.png', link: LINKS['temu-br'] },
+
+  { id: 'shein-br', pais: 'br', categoria: 'moda', nome: 'Shein Brasil',
+    descricao: 'Moda feminina, acessórios, decoração e tendências com ótimos preços.',
+    logo: 'images/lojas/shein.png', link: LINKS['shein-br'] },
+
+
+  /* ---------------- ESPAÑA ---------------- */
+  { id: 'amazon-es', pais: 'es', categoria: 'marketplaces', nome: 'Amazon España',
+    descricao: 'Envío rápido en tecnología, hogar, libros y productos del día a día.',
+    logo: 'images/lojas/amazon-es.png', link: LINKS['amazon-es'] },
+
+  { id: 'shein-es', pais: 'es', categoria: 'moda', nome: 'Shein España',
+    descricao: 'Moda, accesorios y artículos para el hogar con envíos a toda España.',
+    logo: 'images/lojas/shein.png', link: LINKS['shein-es'] },
+
+  { id: 'temu-es', pais: 'es', categoria: 'marketplaces', nome: 'Temu Europa',
+    descricao: 'Ofertas en organización, gadgets, hogar y accesorios.',
+    logo: 'images/lojas/temu.png', link: LINKS['temu-es'] },
+
+
+  /* ---------------- ITALIA ---------------- */
+  { id: 'amazon-it', pais: 'it', categoria: 'marketplaces', nome: 'Amazon Italia',
+    descricao: 'Spedizione veloce su tecnologia, casa, libri e articoli quotidiani.',
+    logo: 'images/lojas/amazon-it.png', link: LINKS['amazon-it'] },
+
+  { id: 'shein-it', pais: 'it', categoria: 'moda', nome: 'Shein Italia',
+    descricao: 'Moda, accessori e articoli per la casa con consegna in tutta Italia.',
+    logo: 'images/lojas/shein.png', link: LINKS['shein-it'] },
+
+  { id: 'temu-it', pais: 'it', categoria: 'marketplaces', nome: 'Temu Europa',
+    descricao: 'Offerte su organizzazione, gadget, casa e accessori.',
+    logo: 'images/lojas/temu.png', link: LINKS['temu-it'] },
+];
+
+/* ============================================================
+   5. ESTADO + REFERÊNCIAS DO DOM
+   ============================================================ */
+const state = { pais: 'br', categoria: 'todas', busca: '' };
+
+const el = {
+  countryInner: document.getElementById('countryInner'),
+  grid:       document.getElementById('grid'),
+  empty:      document.getElementById('empty'),
+  emptyTitle: document.getElementById('emptyTitle'),
+  emptyText:  document.getElementById('emptyText'),
+  count:      document.getElementById('count'),
+  busca:      document.getElementById('busca'),
+  eyebrow:    document.getElementById('eyebrow'),
+  heroSub:    document.getElementById('heroSub'),
+  heroTrust:  document.getElementById('heroTrust'),
+  updateText: document.getElementById('updateText'),
+  disclosure: document.getElementById('disclosure'),
+  direitos:   document.getElementById('direitos'),
+  menuBtn:    document.getElementById('menuBtn'),
+  menuLabel:  document.getElementById('menuLabel'),
+  drawer:     document.getElementById('drawer'),
+  overlay:    document.getElementById('drawerOverlay'),
+  drawerClose:document.getElementById('drawerClose'),
+  drawerTitle:document.getElementById('drawerTitle'),
+  accPais:    document.getElementById('accPais'),
+  accCat:     document.getElementById('accCat'),
+  accLojas:   document.getElementById('accLojas'),
+  accPaisLabel:  document.getElementById('accPaisLabel'),
+  accCatLabel:   document.getElementById('accCatLabel'),
+  accLojasLabel: document.getElementById('accLojasLabel'),
+  marquee:    document.getElementById('marqueeTrack'),
+  vipTitle:   document.getElementById('vipTitle'),
+  vipText:    document.getElementById('vipText'),
+  vipBtnWaLabel:  document.getElementById('vipBtnWaLabel'),
+  vipBtnVipLabel: document.getElementById('vipBtnVipLabel'),
+  waFloat:    document.getElementById('waFloat'),
+  selos: [
+    [document.getElementById('selo1t'), document.getElementById('selo1d')],
+    [document.getElementById('selo2t'), document.getElementById('selo2d')],
+    [document.getElementById('selo3t'), document.getElementById('selo3d')]
+  ]
+};
+
+/* ============================================================
+   6. UTILITÁRIOS
+   ============================================================ */
+
+/* Remove acentos e caixa para busca tolerante ("espanha" acha "Espanha") */
+function normalizar(txt) {
+  return String(txt)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+/* Monograma de reserva quando a loja não tem imagem de logo */
+function monograma(nome) {
+  const limpo = nome.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, ' ').trim();
+  const partes = limpo.split(/\s+/).filter(Boolean);
+  if (!partes.length) return '?';
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0][0] + partes[1][0]).toUpperCase();
+}
+
+/* Logo da marca com fallback automático para o monograma.
+   Usado nos cartões, na lista do menu lateral e no marquee do rodapé.
+   Se o ficheiro em images/lojas/ ainda não existir, a <img> é removida
+   e o monograma aparece no lugar — nunca um ícone de imagem quebrada. */
+/* eager=true força o carregamento imediato. É usado no marquee: a faixa
+   fica fora do ecrã, e com loading="lazy" a imagem nunca chegaria a falhar
+   nem a carregar — o círculo ficaria vazio em vez de mostrar o monograma. */
+function logoComFallback(loja, container, altTexto, eager) {
+  if (!loja.logo) {
+    const sp = document.createElement('span');
+    sp.setAttribute('aria-hidden', 'true');
+    sp.textContent = monograma(loja.nome);
+    container.appendChild(sp);
+    return;
+  }
+
+  const img = document.createElement('img');
+  img.src = loja.logo;
+  img.alt = altTexto || '';
+  img.loading = eager ? 'eager' : 'lazy';
+  img.addEventListener('error', function () {
+    if (img.parentNode) img.parentNode.removeChild(img);
+    const sp = document.createElement('span');
+    sp.setAttribute('aria-hidden', 'true');
+    sp.textContent = monograma(loja.nome);
+    container.appendChild(sp);
+  });
+  container.appendChild(img);
+}
+
+/* Rótulo da categoria no idioma ativo */
+function rotuloCategoria(key, idioma) {
+  const cat = CATEGORIAS.find(function (c) { return c.key === key; });
+  return cat ? cat[idioma] : key;
+}
+
+/* Lojas do país ativo (ordem original do array) */
+function lojasDoPais(pais) {
+  return LOJAS.filter(function (l) { return l.pais === pais; });
+}
+
+/* ============================================================
+   7. RENDERIZAÇÃO
+   ============================================================ */
+
+/* 7.1 Abas de país (com bandeira SVG) */
+function renderTabs() {
+  el.countryInner.innerHTML = '';
+  PAISES.forEach(function (p) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'country-tab';
+    b.dataset.pais = p.key;
+    b.setAttribute('aria-pressed', String(p.key === state.pais));
+    b.innerHTML = BANDEIRAS[p.key] +
+      '<span class="ct-name">' + p.nome + '</span>' +
+      '<span class="ct-lang">' + p.idioma + '</span>';
+    el.countryInner.appendChild(b);
+  });
+}
+
+/* 7.2 Cartão de loja */
+function criarCartao(loja, indice) {
+  const idioma = state.pais;
+  const t = I18N[idioma];
+
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.id = 'loja-' + indice;
+
+  /* Logo (imagem) ou monograma */
+  const logoBox = document.createElement('div');
+  logoBox.className = 'card-logo';
+  logoComFallback(loja, logoBox, 'Logo de ' + loja.nome);
+
+  /* Nome */
+  const nome = document.createElement('h3');
+  nome.className = 'card-name';
+  nome.textContent = loja.nome;
+
+  /* Selo de categoria */
+  const tag = document.createElement('span');
+  tag.className = 'card-tag';
+  tag.textContent = rotuloCategoria(loja.categoria, idioma);
+
+  /* Descrição */
+  const desc = document.createElement('p');
+  desc.className = 'card-desc';
+  desc.textContent = loja.descricao;
+
+  /* Botão */
+  const btn = document.createElement('a');
+  btn.className = 'card-btn';
+  btn.href = loja.link;
+  btn.target = '_blank';
+  btn.rel = 'noopener sponsored';
+  btn.setAttribute('aria-label', t.botao + ': ' + loja.nome);
+  btn.innerHTML = t.botao + '<span class="arrow" aria-hidden="true">↗</span>';
+
+  card.appendChild(logoBox);
+  card.appendChild(nome);
+  card.appendChild(tag);
+  card.appendChild(desc);
+  card.appendChild(btn);
+  return card;
+}
+
+/* 7.3 Grade filtrada */
+function renderGrid() {
+  const t = I18N[state.pais];
+  const termo = normalizar(state.busca);
+
+  const lista = LOJAS.filter(function (loja) {
+    if (loja.pais !== state.pais) return false;
+    if (state.categoria !== 'todas' && loja.categoria !== state.categoria) return false;
+    if (termo && normalizar(loja.nome).indexOf(termo) === -1) return false;
+    return true;
+  });
+
+  el.grid.innerHTML = '';
+  lista.forEach(function (loja) {
+    el.grid.appendChild(criarCartao(loja, LOJAS.indexOf(loja)));
+  });
+
+  /* Contagem + estado vazio */
+  el.count.textContent = t.contagem(lista.length);
+  el.empty.hidden = lista.length > 0;
+  el.emptyTitle.textContent = t.vazioTitulo;
+  el.emptyText.textContent = t.vazioTexto;
+}
+
+/* 7.4 Textos da interface */
+function renderTextos() {
+  const t = I18N[state.pais];
+
+  document.documentElement.lang = t.lang;
+  el.eyebrow.textContent = t.eyebrow;
+  el.heroSub.textContent = t.subtitulo;
+  el.heroTrust.textContent = t.confianca;
+  el.updateText.textContent = t.atualizacao;
+  el.busca.placeholder = t.busca;
+  el.busca.setAttribute('aria-label', t.busca);
+  el.disclosure.textContent = t.divulgar;
+  el.direitos.textContent = t.direitos;
+
+  /* Secção WhatsApp + Grupo VIP */
+  /* O título pode trazer {Shopee} — nesse caso é renderizado com o destaque
+     da marca. Sem placeholder, cai no textContent simples. */
+  if (t.vipTitulo.indexOf('{brand}') !== -1) {
+    el.vipTitle.innerHTML = t.vipTitulo
+      .replace('{brand}', '<span class="vip-brand">' + t.vipBrand + '</span>');
+  } else {
+    el.vipTitle.textContent = t.vipTitulo;
+  }
+  el.vipText.textContent = t.vipTexto;
+  el.vipBtnWaLabel.textContent = t.vipBtnWa;
+  el.vipBtnVipLabel.textContent = t.vipBtnVip;
+  el.waFloat.setAttribute('aria-label', t.waFloat);
+  el.waFloat.setAttribute('title', t.waFloat);
+
+  el.menuLabel.textContent = t.menu;
+  el.menuBtn.setAttribute('aria-label', t.menu);
+  el.drawerTitle.textContent = t.menu;
+  el.drawerClose.setAttribute('aria-label', t.fechar);
+  el.accPaisLabel.textContent = t.menuPais;
+  el.accCatLabel.textContent = t.menuCat;
+  el.accLojasLabel.textContent = t.menuLojas;
+
+  t.selos.forEach(function (par, i) {
+    el.selos[i][0].textContent = par[0];
+    el.selos[i][1].textContent = par[1];
+  });
+}
+
+/* 7.5 Conteúdo do menu lateral */
+function renderDrawer() {
+  const idioma = state.pais;
+  const t = I18N[idioma];
+
+  /* --- País / Idioma --- */
+  el.accPais.innerHTML = '';
+  PAISES.forEach(function (p) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'drawer-country';
+    b.dataset.pais = p.key;
+    b.setAttribute('aria-pressed', String(p.key === state.pais));
+    b.innerHTML = BANDEIRAS[p.key] +
+      '<span>' + p.nome + '</span>' +
+      '<span class="dc-lang">' + p.idioma + '</span>';
+    el.accPais.appendChild(b);
+  });
+
+  /* --- Categorias (com contagem de lojas do país) --- */
+  el.accCat.innerHTML = '';
+  const doPais = lojasDoPais(state.pais);
+  CATEGORIAS.forEach(function (cat) {
+    const n = cat.key === 'todas'
+      ? doPais.length
+      : doPais.filter(function (l) { return l.categoria === cat.key; }).length;
+    if (cat.key !== 'todas' && n === 0) return;
+
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'drawer-cat';
+    b.dataset.cat = cat.key;
+    b.setAttribute('aria-pressed', String(cat.key === state.categoria));
+    b.innerHTML = '<span>' + cat[idioma] + '</span><span class="dc-n">' + n + '</span>';
+    el.accCat.appendChild(b);
+  });
+
+  /* --- Lojas afiliadas do país --- */
+  el.accLojas.innerHTML = '';
+  doPais.forEach(function (loja) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'drawer-loja';
+    b.dataset.indice = String(LOJAS.indexOf(loja));
+
+    const mono = document.createElement('span');
+    mono.className = 'dl-mono';
+    logoComFallback(loja, mono, '');
+
+    const nm = document.createElement('span');
+    nm.className = 'dl-name';
+    nm.textContent = loja.nome;
+
+    const ar = document.createElement('span');
+    ar.className = 'dl-arrow';
+    ar.setAttribute('aria-hidden', 'true');
+    ar.textContent = '→';
+
+    b.appendChild(mono);
+    b.appendChild(nm);
+    b.appendChild(ar);
+    el.accLojas.appendChild(b);
+  });
+}
+
+/* 7.6 Marquee de logos do país ativo */
+function renderMarquee() {
+  const doPais = lojasDoPais(state.pais);
+  el.marquee.innerHTML = '';
+
+  /* Duas cópias idênticas: a animação desloca -50%, criando loop sem salto */
+  for (let copia = 0; copia < 2; copia++) {
+    const grupo = document.createElement('div');
+    grupo.className = 'marquee-group';
+    if (copia === 1) grupo.setAttribute('aria-hidden', 'true');
+
+    doPais.forEach(function (loja) {
+      const item = document.createElement('div');
+      item.className = 'mq-item';
+
+      const box = document.createElement('div');
+      box.className = 'mq-logo';
+      logoComFallback(loja, box, '', true);
+
+      const nm = document.createElement('span');
+      nm.className = 'mq-name';
+      nm.textContent = loja.nome;
+
+      item.appendChild(box);
+      item.appendChild(nm);
+      grupo.appendChild(item);
+    });
+
+    el.marquee.appendChild(grupo);
+  }
+}
+
+/* 7.7 Atualização completa */
+function renderTudo() {
+  renderTabs();
+  renderTextos();
+  renderDrawer();
+  renderGrid();
+  renderMarquee();
+  renderInstalar();
+}
+
+/* ============================================================
+   INSTALAR APP — aviso + instruções (br / es / it)
+   ============================================================ */
+const INSTALL = {
+  br: { texto: 'Instale o app na tela inicial do seu celular.', botao: 'Instalar app', titulo: 'Instalar app', fechar: 'Fechar',
+    blocos: [
+      ['android', 'Android (Chrome)', ['Abra este site no Chrome.', 'Toque nos três pontinhos (⋮).', 'Escolha “Instalar app” ou “Adicionar à tela inicial”.']],
+      ['ios', 'iPhone (Safari)', ['Abra este site no Safari.', 'Toque em Compartilhar (quadrado com seta).', 'Escolha “Adicionar à Tela de Início”.']],
+      ['desktop', 'Computador', ['No Chrome ou Edge, clique no ícone de instalar no fim da barra de endereço.']]
+    ] },
+  es: { texto: 'Instala la app en la pantalla de inicio de tu móvil.', botao: 'Instalar app', titulo: 'Instalar app', fechar: 'Cerrar',
+    blocos: [
+      ['android', 'Android (Chrome)', ['Abre este sitio en Chrome.', 'Toca los tres puntos (⋮).', 'Elige “Instalar app” o “Añadir a pantalla de inicio”.']],
+      ['ios', 'iPhone (Safari)', ['Abre este sitio en Safari.', 'Toca Compartir (cuadrado con flecha).', 'Elige “Añadir a pantalla de inicio”.']],
+      ['desktop', 'Ordenador', ['En Chrome o Edge, haz clic en el icono de instalar al final de la barra de direcciones.']]
+    ] },
+  it: { texto: 'Installa l’app nella schermata iniziale del tuo telefono.', botao: 'Installa app', titulo: 'Installa app', fechar: 'Chiudi',
+    blocos: [
+      ['android', 'Android (Chrome)', ['Apri questo sito in Chrome.', 'Tocca i tre puntini (⋮).', 'Scegli “Installa app” o “Aggiungi a schermata Home”.']],
+      ['ios', 'iPhone (Safari)', ['Apri questo sito in Safari.', 'Tocca Condividi (quadrato con freccia).', 'Scegli “Aggiungi a Home”.']],
+      ['desktop', 'Computer', ['In Chrome o Edge, clicca l’icona di installazione a fine barra degli indirizzi.']]
+    ] }
+};
+
+let promptInstalacao = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptInstalacao = e; });
+window.addEventListener('appinstalled', function () {
+  promptInstalacao = null;
+  document.getElementById('installBanner').hidden = true;
+});
+
+function jaInstalado() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+
+function plataforma() {
+  const ua = navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+  if (/android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+
+function renderInstalar() {
+  const banner = document.getElementById('installBanner');
+  if (jaInstalado()) { banner.hidden = true; return; }
+  const t = INSTALL[state.pais];
+  document.getElementById('installText').textContent = t.texto;
+  document.getElementById('installBtn').textContent = t.botao;
+  document.getElementById('instTitle').textContent = t.titulo;
+  document.getElementById('instClose').setAttribute('aria-label', t.fechar);
+  const meu = plataforma();
+  const corpo = document.getElementById('instBody');
+  corpo.innerHTML = '';
+  t.blocos.forEach(function (b) {
+    const bloco = document.createElement('div');
+    bloco.className = 'inst-block' + (b[0] === meu ? ' is-me' : '');
+    const h = document.createElement('h3'); h.textContent = b[1];
+    const ol = document.createElement('ol');
+    b[2].forEach(function (passo) { const li = document.createElement('li'); li.textContent = passo; ol.appendChild(li); });
+    bloco.appendChild(h); bloco.appendChild(ol); corpo.appendChild(bloco);
+  });
+  banner.hidden = false;
+}
+
+function abrirInstrucoes() { const m = document.getElementById('instModal'); m.hidden = false; document.getElementById('instClose').focus(); }
+function fecharInstrucoes() { document.getElementById('instModal').hidden = true; }
+
+document.getElementById('installBtn').addEventListener('click', function () {
+  if (promptInstalacao) {
+    promptInstalacao.prompt();
+    promptInstalacao.userChoice.then(function () { promptInstalacao = null; });
+  } else {
+    abrirInstrucoes();
+  }
+});
+document.getElementById('instClose').addEventListener('click', fecharInstrucoes);
+document.getElementById('instModal').addEventListener('click', function (e) { if (e.target === this) fecharInstrucoes(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharInstrucoes(); });
+
+/* ============================================================
+   8. MENU LATERAL — abrir / fechar / acordeão
+   ============================================================ */
+let ultimoFoco = null;
+
+function abrirMenu() {
+  ultimoFoco = document.activeElement;
+  el.overlay.hidden = false;
+  /* força um frame antes da transição, senão o overlay aparece sem fade */
+  requestAnimationFrame(function () {
+    el.overlay.classList.add('is-open');
+    el.drawer.classList.add('is-open');
+  });
+  el.drawer.setAttribute('aria-hidden', 'false');
+  el.menuBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  el.drawerClose.focus();
+}
+
+function fecharMenu() {
+  el.overlay.classList.remove('is-open');
+  el.drawer.classList.remove('is-open');
+  el.drawer.setAttribute('aria-hidden', 'true');
+  el.menuBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+
+  /* esconde o overlay só depois do fade (ou já, se não houver transição) */
+  window.setTimeout(function () {
+    if (!el.drawer.classList.contains('is-open')) el.overlay.hidden = true;
+  }, 280);
+
+  if (ultimoFoco && typeof ultimoFoco.focus === 'function') ultimoFoco.focus();
+}
+
+function menuAberto() {
+  return el.drawer.classList.contains('is-open');
+}
+
+el.menuBtn.addEventListener('click', abrirMenu);
+el.drawerClose.addEventListener('click', fecharMenu);
+el.overlay.addEventListener('click', fecharMenu);
+
+/* Esc fecha; Tab fica preso dentro do drawer enquanto estiver aberto */
+document.addEventListener('keydown', function (e) {
+  if (!menuAberto()) return;
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    fecharMenu();
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const focaveis = el.drawer.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focaveis.length) return;
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+
+    if (e.shiftKey && document.activeElement === primeiro) {
+      e.preventDefault();
+      ultimo.focus();
+    } else if (!e.shiftKey && document.activeElement === ultimo) {
+      e.preventDefault();
+      primeiro.focus();
+    }
+  }
+});
+
+/* Acordeão das três secções */
+document.querySelectorAll('.acc-head').forEach(function (head) {
+  head.addEventListener('click', function () {
+    const aberto = head.getAttribute('aria-expanded') === 'true';
+    head.setAttribute('aria-expanded', String(!aberto));
+    const corpo = document.getElementById(head.getAttribute('aria-controls'));
+    if (corpo) corpo.hidden = aberto;
+  });
+});
+
+/* ============================================================
+   9. EVENTOS
+   ============================================================ */
+
+/* Troca de país — delegado, porque as abas são recriadas a cada render */
+el.countryInner.addEventListener('click', function (e) {
+  const tab = e.target.closest('.country-tab');
+  if (!tab) return;
+  if (state.pais === tab.dataset.pais) return;
+  state.pais = tab.dataset.pais;
+  state.categoria = 'todas';   /* volta ao filtro "Todas" ao trocar de país */
+  state.busca = '';
+  el.busca.value = '';
+  renderTudo();
+});
+
+/* País dentro do menu lateral */
+el.accPais.addEventListener('click', function (e) {
+  const b = e.target.closest('.drawer-country');
+  if (!b) return;
+  if (state.pais !== b.dataset.pais) {
+    state.pais = b.dataset.pais;
+    state.categoria = 'todas';
+    state.busca = '';
+    el.busca.value = '';
+    renderTudo();
+  }
+  fecharMenu();
+});
+
+/* Categoria dentro do menu lateral */
+el.accCat.addEventListener('click', function (e) {
+  const b = e.target.closest('.drawer-cat');
+  if (!b) return;
+  state.categoria = b.dataset.cat;
+  renderDrawer();
+  renderGrid();
+  fecharMenu();
+});
+
+/* Loja dentro do menu lateral: garante país correto, limpa filtros e rola até ao cartão */
+el.accLojas.addEventListener('click', function (e) {
+  const b = e.target.closest('.drawer-loja');
+  if (!b) return;
+
+  const indice = Number(b.dataset.indice);
+  const loja = LOJAS[indice];
+  if (!loja) return;
+
+  let mudou = false;
+  if (state.pais !== loja.pais) { state.pais = loja.pais; mudou = true; }
+  if (state.categoria !== 'todas') { state.categoria = 'todas'; mudou = true; }
+  if (state.busca) { state.busca = ''; el.busca.value = ''; mudou = true; }
+
+  if (mudou) renderTudo();
+  fecharMenu();
+
+  /* espera o drawer fechar antes de rolar, para o scroll não ser travado */
+  window.setTimeout(function () {
+    const card = document.getElementById('loja-' + indice);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('is-target');
+    window.setTimeout(function () { card.classList.remove('is-target'); }, 2200);
+  }, 300);
+});
+
+/* Busca */
+el.busca.addEventListener('input', function (e) {
+  state.busca = e.target.value;
+  renderGrid();
+});
+
+/* ============================================================
+   10. ARRANQUE
+   ============================================================ */
+document.getElementById('ano').textContent = new Date().getFullYear();
+renderTudo();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
