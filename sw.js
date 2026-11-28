@@ -1,4 +1,4 @@
-const CACHE = 'compras-online-v19';
+const CACHE = 'compras-online-v20';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
