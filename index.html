@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compras Online — Lojas Afiliadas com Débora Fantini</title>
 <meta name="description" content="Vitrine de lojas parceiras e afiliadas no Brasil, Espanha e Itália. Compre com segurança diretamente nos sites oficiais das marcas parceiras.">
-<meta name="theme-color" content="#F4F7F8">
+<meta name="theme-color" content="#FAF3E8">
 <link rel="manifest" href="manifest.json">
 <!-- Favicon (aba do navegador): logo circular -->
 <link rel="icon" type="image/png" sizes="192x192" href="https://loja.deborafantini.com/icons/favicon-192.png">
@@ -52,23 +52,23 @@
    ============================================================ */
 
 /* ---------- 1. Tokens de design ---------- */
-/* Paleta: branco gelo (fundo), azul petróleo (texto/estrutura) e coral (ação). */
+/* Paleta Estrada de Fantini: creme (fundo), marrom (texto/estrutura) e laranja pôr do sol (ação). */
 :root{
-  --bg:#F4F7F8;          /* branco gelo — fundo principal */
-  --card:#FFFFFF;        /* branco — cartões e superfícies */
-  --tint:#E3EFF2;        /* azul suave — tags, círculos, caixas */
-  --accent:#1F5A6E;      /* azul petróleo — bordas, títulos, selos */
-  --accent-2:#2E7A90;    /* azul petróleo claro — realces e pulsos */
-  --accent-strong:#133C4A; /* azul petróleo profundo — destaque forte */
-  --ink:#133C4A;         /* azul petróleo profundo — texto principal */
-  --muted:#476069;       /* azul acinzentado — texto secundário (AA+) */
-  --btn:#E05A47;         /* coral vibrante — botões de ação */
-  --btn-hover:#C74735;   /* coral escuro — hover */
-  --line:#DCE6EA;        /* borda sutil */
-  --line-strong:rgba(31,90,110,.45);
+  --bg:#FAF3E8;          /* branco gelo — fundo principal */
+  --card:#FFFCF7;        /* branco — cartões e superfícies */
+  --tint:#F3E6D3;        /* azul suave — tags, círculos, caixas */
+  --accent:#6B3A1A;      /* azul petróleo — bordas, títulos, selos */
+  --accent-2:#A0602C;    /* azul petróleo claro — realces e pulsos */
+  --accent-strong:#3A1D0B; /* azul petróleo profundo — destaque forte */
+  --ink:#3A1D0B;         /* azul petróleo profundo — texto principal */
+  --muted:#6B4F3A;       /* azul acinzentado — texto secundário (AA+) */
+  --btn:#D1661F;         /* coral vibrante — botões de ação */
+  --btn-hover:#B35418;   /* coral escuro — hover */
+  --line:#EADBC6;        /* borda sutil */
+  --line-strong:rgba(107,58,26,.45);
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Plus Jakarta Sans','Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --shadow:0 12px 28px -16px rgba(19,60,74,.18);
+  --shadow:0 12px 28px -16px rgba(58,29,11,.18);
 }
 
 /* ---------- 2. Reset enxuto ---------- */
@@ -112,7 +112,7 @@ a{color:inherit;}
   border-radius:50%;
   background:var(--card);
   border:1px solid var(--line-strong);
-  box-shadow:0 0 0 7px rgba(31,90,110,.12), 0 10px 22px -14px rgba(19,60,74,.38);
+  box-shadow:0 0 0 7px rgba(107,58,26,.12), 0 10px 22px -14px rgba(58,29,11,.38);
   display:grid;place-items:center;
   overflow:hidden;
   transition:transform .5s cubic-bezier(.22,.61,.36,1),
@@ -125,7 +125,7 @@ a{color:inherit;}
   content:"";
   position:absolute;inset:0;
   border-radius:50%;
-  box-shadow:inset 0 0 0 1.5px rgba(31,90,110,.30);
+  box-shadow:inset 0 0 0 1.5px rgba(107,58,26,.30);
   pointer-events:none;
   animation:logoBreath 5.2s ease-in-out infinite;
 }
@@ -136,7 +136,7 @@ a{color:inherit;}
 .logo-slot:hover{
   transform:scale(1.05) rotate(-1.5deg);
   border-color:var(--accent);
-  box-shadow:0 0 0 9px rgba(31,90,110,.20), 0 16px 30px -14px rgba(19,60,74,.50);
+  box-shadow:0 0 0 9px rgba(107,58,26,.20), 0 16px 30px -14px rgba(58,29,11,.50);
 }
 .logo-slot img{width:100%;height:100%;object-fit:cover;}
 @media (min-width:700px){.logo-slot{width:220px;height:220px;}}
@@ -145,7 +145,7 @@ a{color:inherit;}
   font-size:31px;
   font-weight:500;
   letter-spacing:.06em;
-  color:#133C4A;
+  color:#3A1D0B;
   line-height:1;
   padding-top:2px;
 }
@@ -198,7 +198,7 @@ a{color:inherit;}
   position:sticky;
   top:0;
   z-index:50;
-  background:rgba(244,247,248,.96);
+  background:rgba(250,243,232,.96);
   -webkit-backdrop-filter:saturate(180%) blur(12px);
   backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
@@ -234,7 +234,7 @@ a{color:inherit;}
   width:21px;height:15px;
   flex:0 0 auto;
   border-radius:2px;
-  box-shadow:0 0 0 1px rgba(19,60,74,.16);
+  box-shadow:0 0 0 1px rgba(58,29,11,.16);
   display:block;
 }
 .country-tab .ct-lang{
@@ -250,7 +250,7 @@ a{color:inherit;}
   border-color:var(--accent);
   color:var(--ink);
   font-weight:700;
-  box-shadow:0 0 0 1px var(--accent), 0 6px 16px -12px rgba(19,60,74,.45);
+  box-shadow:0 0 0 1px var(--accent), 0 6px 16px -12px rgba(58,29,11,.45);
 }
 
 /* ---------- 5. Busca + botão Menu ---------- */
@@ -287,11 +287,11 @@ a{color:inherit;}
   color:var(--ink);
   transition:border-color .16s ease, box-shadow .16s ease;
 }
-.search input::placeholder{color:#6B8189;}
+.search input::placeholder{color:#8A6F58;}
 .search input:focus{
   outline:none;
   border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(31,90,110,.18);
+  box-shadow:0 0 0 3px rgba(107,58,26,.18);
 }
 
 /* Botão que abre o menu lateral */
@@ -310,7 +310,7 @@ a{color:inherit;}
   letter-spacing:.02em;
   transition:background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
 }
-.menu-btn:hover{background:#1B4E5F;border-color:#2A6E85;color:#FFFFFF;box-shadow:0 8px 20px -14px rgba(19,60,74,.9);}
+.menu-btn:hover{background:#4E2810;border-color:#8A4E22;color:#FFFFFF;box-shadow:0 8px 20px -14px rgba(58,29,11,.9);}
 .menu-btn svg{width:16px;height:16px;flex:0 0 auto;}
 
 .count{
@@ -337,7 +337,7 @@ a{color:inherit;}
   background:var(--ink);
   border:1px solid var(--accent);
   border-radius:14px;
-  box-shadow:0 10px 26px -20px rgba(19,60,74,.85);
+  box-shadow:0 10px 26px -20px rgba(58,29,11,.85);
 }
 /* Ponto dourado pulsante — chama a atenção sem poluir */
 .update-dot{
@@ -345,13 +345,13 @@ a{color:inherit;}
   width:9px;height:9px;
   border-radius:50%;
   background:var(--btn);
-  box-shadow:0 0 0 0 rgba(224,90,71,.55);
+  box-shadow:0 0 0 0 rgba(209,102,31,.55);
   animation:updatePulse 2.4s ease-out infinite;
 }
 @keyframes updatePulse{
-  0%{box-shadow:0 0 0 0 rgba(224,90,71,.5);}
-  70%{box-shadow:0 0 0 9px rgba(224,90,71,0);}
-  100%{box-shadow:0 0 0 0 rgba(224,90,71,0);}
+  0%{box-shadow:0 0 0 0 rgba(209,102,31,.5);}
+  70%{box-shadow:0 0 0 9px rgba(209,102,31,0);}
+  100%{box-shadow:0 0 0 0 rgba(209,102,31,0);}
 }
 .update-text{
   margin:0;
@@ -384,13 +384,13 @@ a{color:inherit;}
 .install-btn:hover{background:var(--btn-hover);}
 .inst-modal{
   position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;
-  background:rgba(19,60,74,.55);padding:16px;
+  background:rgba(58,29,11,.55);padding:16px;
 }
 .inst-modal[hidden]{display:none;}
 .inst-card{
   width:100%;max-width:440px;max-height:88vh;overflow:auto;
   background:var(--card);border-radius:18px;padding:20px 20px 18px;
-  box-shadow:0 24px 60px -20px rgba(19,60,74,.6);
+  box-shadow:0 24px 60px -20px rgba(58,29,11,.6);
 }
 .inst-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}
 .inst-head h2{margin:0;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--ink);}
@@ -428,7 +428,7 @@ a{color:inherit;}
 /* Destaque temporário quando se chega a um cartão pelo menu lateral */
 .card.is-target{
   border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(31,90,110,.28), var(--shadow);
+  box-shadow:0 0 0 3px rgba(107,58,26,.28), var(--shadow);
 }
 
 .card-logo{
@@ -446,7 +446,7 @@ a{color:inherit;}
   font-size:17px;
   font-weight:700;
   letter-spacing:.04em;
-  color:#133C4A;
+  color:#3A1D0B;
   line-height:1;
 }
 
@@ -463,13 +463,13 @@ a{color:inherit;}
   align-self:flex-start;
   padding:3px 9px;
   background:var(--tint);
-  border:1px solid rgba(31,90,110,.45);
+  border:1px solid rgba(107,58,26,.45);
   border-radius:999px;
   font-size:9.5px;
   font-weight:700;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#133C4A;
+  color:#3A1D0B;
   line-height:1.5;
 }
 
@@ -486,7 +486,7 @@ a{color:inherit;}
   margin-top:2px;
   padding:11px 12px;
   background:var(--btn);
-  border:1px solid #C74735;
+  border:1px solid #B35418;
   border-radius:10px;
   color:#FFFFFF;
   font-size:12px;
@@ -607,7 +607,7 @@ a{color:inherit;}
   font-size:12px;
   font-weight:700;
   letter-spacing:.03em;
-  color:#133C4A;
+  color:#3A1D0B;
   line-height:1;
 }
 .mq-name{
@@ -667,7 +667,7 @@ a{color:inherit;}
 /* Destaque da marca citada no título do banner (laranja oficial da Shopee) */
 .vip-title .vip-brand{
   font-weight:700;
-  color:#EE4D2D;
+  color:#D1661F;
 }
 .vip-text{
   margin:0;
@@ -693,7 +693,7 @@ a{color:inherit;}
 .vip-btn svg{width:16px;height:16px;flex:0 0 auto;}
 .vip-btn--primary{
   background:var(--btn);
-  border:1px solid #C74735;
+  border:1px solid #B35418;
   color:#FFFFFF;
 }
 .vip-btn--primary:hover{background:var(--btn-hover);transform:translateY(-1px);}
@@ -702,7 +702,7 @@ a{color:inherit;}
   border:1px solid var(--line-strong);
   color:var(--ink);
 }
-.vip-btn--ghost:hover{background:#D6E7EC;border-color:var(--accent);}
+.vip-btn--ghost:hover{background:#EBDAC3;border-color:var(--accent);}
 @media (min-width:700px){
   .vip-card{flex-direction:row;align-items:center;justify-content:space-between;padding:30px 34px 30px 38px;gap:28px;}
   .vip-head{flex:1 1 auto;max-width:620px;}
@@ -722,11 +722,11 @@ a{color:inherit;}
   background:#25D366;
   border:1px solid #1EBE5A;
   color:#FFFFFF;
-  box-shadow:0 10px 24px -10px rgba(19,60,74,.55);
+  box-shadow:0 10px 24px -10px rgba(58,29,11,.55);
   transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 .vip[hidden],.wa-float[hidden]{display:none;}
-.wa-float:hover{background:#1EBE5A;transform:translateY(-2px) scale(1.04);box-shadow:0 14px 28px -10px rgba(19,60,74,.6);}
+.wa-float:hover{background:#1EBE5A;transform:translateY(-2px) scale(1.04);box-shadow:0 14px 28px -10px rgba(58,29,11,.6);}
 .wa-float svg{width:28px;height:28px;}
 @media (max-width:420px){.wa-float{right:14px;bottom:72px;width:50px;height:50px;}}
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none;}.wa-float:hover{transform:none;}}
@@ -795,7 +795,7 @@ body:has(.drawer.is-open) .wa-float{opacity:0;visibility:hidden;pointer-events:n
   margin:0;
   font-size:11px;
   letter-spacing:.06em;
-  color:#476069;
+  color:#6B4F3A;
 }
 .credits strong{color:var(--muted);font-weight:600;}
 
@@ -804,7 +804,7 @@ body:has(.drawer.is-open) .wa-float{opacity:0;visibility:hidden;pointer-events:n
   position:fixed;
   inset:0;
   z-index:90;
-  background:rgba(19,60,74,.5);
+  background:rgba(58,29,11,.5);
   -webkit-backdrop-filter:blur(2px);
   backdrop-filter:blur(2px);
   opacity:0;
@@ -823,7 +823,7 @@ body:has(.drawer.is-open) .wa-float{opacity:0;visibility:hidden;pointer-events:n
   flex-direction:column;
   background:var(--bg);
   border-left:1px solid var(--line-strong);
-  box-shadow:-24px 0 48px -28px rgba(19,60,74,.5);
+  box-shadow:-24px 0 48px -28px rgba(58,29,11,.5);
   transform:translateX(100%);
   transition:transform .3s cubic-bezier(.4,0,.2,1);
   visibility:hidden;
@@ -991,7 +991,7 @@ body:has(.drawer.is-open) .wa-float{opacity:0;visibility:hidden;pointer-events:n
   font-family:var(--serif);
   font-size:10px;
   font-weight:700;
-  color:#133C4A;
+  color:#3A1D0B;
   overflow:hidden;
 }
 .drawer-loja .dl-mono img{width:100%;height:100%;object-fit:cover;}
@@ -1069,7 +1069,7 @@ html, body {
          o onerror esconde a imagem e revela o monograma DF. -->
     <div class="logo-slot">
       <img id="logoOficial"
-           src="images/logo-compras-online.png"
+           src="images/logo-compras-online.png?v=4"
            alt="Compras Online — Débora Fantini"
            onerror="this.hidden=true;var m=document.getElementById('logoMono');if(m){m.hidden=false;}">
       <span class="logo-mono" id="logoMono" hidden aria-hidden="true">DF</span>
@@ -1271,7 +1271,7 @@ html, body {
            de 1x1 px), a imagem esconde-se e o bloco de texto fica centrado. -->
       <img id="mascotaFooter"
            class="mascota"
-           src="images/bonequinha-compras.png?v=4"
+           src="images/bonequinha-compras.png?v=8"
            alt="Débora Fantini — Compras Online"
            onerror="this.style.display='none'"
            onload="if(this.naturalWidth<=16){this.style.display='none'}">
